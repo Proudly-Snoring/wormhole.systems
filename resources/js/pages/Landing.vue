@@ -31,9 +31,7 @@ import {
     ArrowRight,
     Bell,
     BookOpen,
-    Check,
     Container,
-    Copy,
     Crosshair,
     Crown,
     Eye,
@@ -96,22 +94,6 @@ const killmailItems = computed<TKillmailViewModel[]>(() => {
     }));
 });
 const SIGNATURES = buildSignatures();
-
-// Self-hosting: the interactive setup wizard from the containers repo.
-const installCommand = "curl --proto '=https' --tlsv1.2 -sSf https://install.wormhole.systems | sh";
-const commandCopied = ref(false);
-let copyResetTimer: ReturnType<typeof setTimeout> | null = null;
-
-async function copyInstallCommand() {
-    await navigator.clipboard.writeText(installCommand);
-    commandCopied.value = true;
-    if (copyResetTimer !== null) {
-        clearTimeout(copyResetTimer);
-    }
-    copyResetTimer = setTimeout(() => {
-        commandCopied.value = false;
-    }, 2000);
-}
 
 // Layout editor showcase. Mirrors the real floating toolbar + card grid.
 // Four cards are always present (map, system info, signatures, notes); these
@@ -337,39 +319,35 @@ const vReveal = {
                         <div v-reveal class="section-card section-card--featured">
                             <MapPanelHeader>
                                 <span class="flex items-center gap-2"><Github class="h-3.5 w-3.5" /> 100% open source</span>
-                                <template #actions>
-                                    <span class="flex items-center gap-1.5 font-mono text-[10px] tracking-wider text-orange-400 uppercase">
-                                        <span class="size-1.5 bg-orange-400" />
-                                        Self-host ready
-                                    </span>
-                                </template>
                             </MapPanelHeader>
                             <div class="grid divide-y divide-border/50 lg:grid-cols-[1.1fr_1fr] lg:divide-x lg:divide-y-0">
                                 <div class="p-8 sm:p-12">
-                                    <h2 class="section-title">Self-hosting is one command away</h2>
+                                    <h2 class="section-title">Run your own instance</h2>
                                     <p class="section-lead">
-                                        Use the hosted version, dig into the code, or run your own private instance. One command launches the
-                                        interactive setup wizard — no lock-in, it's all out in the open.
+                                        Use the hosted version, dig into the code, or run your own private instance with the Docker deployment stack —
+                                        no lock-in, it's all out in the open.
                                     </p>
-                                    <div class="cmd group mt-8">
-                                        <code class="cmd-text">{{ installCommand }}</code>
-                                        <button
-                                            type="button"
-                                            class="cmd-copy"
-                                            :aria-label="commandCopied ? 'Copied' : 'Copy command'"
-                                            @click="copyInstallCommand"
-                                        >
-                                            <Check v-if="commandCopied" class="size-4 text-green-500" />
-                                            <Copy v-else class="size-4" />
-                                        </button>
+                                    <div class="mt-8">
+                                        <Button asChild size="lg" variant="outline">
+                                            <a
+                                                href="https://github.com/Proudly-Snoring/wormhole.systems/tree/main/deploy"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="group inline-flex items-center gap-2"
+                                            >
+                                                <Container class="h-4 w-4" />
+                                                Deployment guide
+                                                <ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                                            </a>
+                                        </Button>
                                     </div>
                                     <p class="mt-3 font-mono text-[10px] tracking-wider text-muted-foreground/70 uppercase">
-                                        All you need is a Linux server with Docker — the wizard handles the rest
+                                        All you need is a Linux server with Docker
                                     </p>
                                 </div>
                                 <div class="flex flex-col divide-y divide-border/50">
                                     <a
-                                        href="https://github.com/WormholeSystems/WormholeSystems"
+                                        href="https://github.com/Proudly-Snoring/wormhole.systems"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         class="oss-link group"
@@ -386,7 +364,7 @@ const vReveal = {
                                         />
                                     </a>
                                     <a
-                                        href="https://github.com/WormholeSystems/wormholesystems-containers"
+                                        href="https://github.com/Proudly-Snoring/wormhole.systems/tree/main/deploy"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         class="oss-link group"
@@ -395,7 +373,7 @@ const vReveal = {
                                         <span class="min-w-0 flex-1">
                                             <span class="block font-display text-base font-bold text-foreground">Container stack</span>
                                             <span class="mt-1 block text-sm leading-6 text-muted-foreground">
-                                                The Docker setup and setup wizard behind the one-liner.
+                                                The Dockerfile and compose stack to host your own instance.
                                             </span>
                                         </span>
                                         <ArrowRight
@@ -714,22 +692,13 @@ const vReveal = {
                     </div>
                     <nav class="flex items-center gap-2">
                         <a
-                            href="https://github.com/WormholeSystems/WormholeSystems"
+                            href="https://github.com/Proudly-Snoring/wormhole.systems"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
                         >
                             <Github class="h-4 w-4" />
                             Source
-                        </a>
-                        <a
-                            href="https://github.com/WormholeSystems/wormholesystems-containers"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-                        >
-                            <Container class="h-4 w-4" />
-                            Self-host
                         </a>
                     </nav>
                     <p class="text-center text-sm text-muted-foreground/60 sm:text-right">
@@ -960,47 +929,6 @@ const vReveal = {
     width: 0.375rem;
     flex-shrink: 0;
     background: var(--color-orange-400);
-}
-
-/* One-command install: inset code row with a copy affordance. */
-.cmd {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    border-radius: 0.25rem;
-    border: 1px solid var(--surface-border);
-    background: var(--background);
-    padding: 0.35rem 0.35rem 0.35rem 0.9rem;
-}
-
-.cmd-text {
-    flex: 1;
-    overflow-x: auto;
-    font-family: var(--font-mono, ui-monospace, monospace);
-    font-size: 0.8rem;
-    line-height: 1.9;
-    white-space: nowrap;
-    color: var(--foreground);
-}
-
-.cmd-copy {
-    display: flex;
-    height: 2rem;
-    width: 2rem;
-    flex-shrink: 0;
-    cursor: pointer;
-    align-items: center;
-    justify-content: center;
-    border-radius: 0.25rem;
-    color: var(--muted-foreground);
-    transition:
-        color 0.2s ease,
-        background-color 0.2s ease;
-}
-
-.cmd-copy:hover {
-    background: color-mix(in oklab, var(--muted) 60%, transparent);
-    color: var(--foreground);
 }
 
 /* Open-source link rows inside the card. */

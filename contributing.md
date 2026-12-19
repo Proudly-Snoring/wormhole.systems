@@ -1,81 +1,34 @@
-This repository is a fork of [WormholeSystems/WormholeSystems](https://github.com/WormholeSystems/WormholeSystems) with specific modifications made for Proudly Snoring usage.  
-The objective is to maintain _pull_ and _push_ capabilities with the upstream repository.
-
->In this document, the `origin` remote will refer to [Proudly-Snoring/WormholeSystems](https://github.com/Proudly-Snoring/WormholeSystems) while the `upstream` remote will refer to [WormholeSystems/WormholeSystems](https://github.com/WormholeSystems/WormholeSystems).
+This project originates from [WormholeSystems/WormholeSystems](https://github.com/WormholeSystems/WormholeSystems) and is now maintained independently (see [Acknowledgement](readme.md#acknowledgement)).
 
 
 ## Branches
 
-We use different types of branches:
-- **Origin** `development` is the shared code with the **upstream** `main` branch, which is the most up to date branch with latest developments.
-  This branch should be in sync with the **upstream** remote.
-- `main` is local to the **origin** repository.  It contains the latest code and is deployable in Proudly Snoring infrastructure.
-  It is **not** shared with WormholeSystems/WormholeSystems as it contains speficic code that should not end up there.
+- `main` contains the latest code and is deployable in Proudly Snoring infrastructure.
 - `feat/xxx` are features branches (where "xxx" is the name of the feature).
 - `fix/xxx` contain fixes (where "xxx" is the name of the fix).
 
-### Rules
-
-- You must **never** _push_ features/fixes to `development` directly (on any remote).
-- You should regularly merge upstream `main` into origin `development`.
-- You must **never** merge origin `main` into `development` (on any remote).
-- You should regularly merge origin `development` into origin `main`.
-
-For **shared** features/fixes (landing on both origin and upstream):
-- You must create your branch from the **origin** `development` branch.
-- You should create a Pull Request from your feature/fix branch to the **upstream** `main` branch.
-- Once approved, you should merge **upstream** `main` into **origin** `development`.
-
-For **specific** features/fixes (landing only on origin):
-- You should create your branch from the **origin** `main` branch (but you can also use `development`).
-- You should create a Pull Request from your feature/fix branch to the **origin** `main` branch _for features/fixes_.
+You must **never** push features/fixes to `main` directly: always go through a Pull Request.
 
 
 ## Development workflow
 
-### The first time
-```shell
-git clone git@github.com:Proudly-Snoring/WormholeSystems.git
-git remote add upstream git@github.com:WormholeSystems/WormholeSystems.git
-git config checkout.defaultRemote origin
-```
-
-### For **shared** features/fixes
-
-For features/fixes that will land on both origin and upstream.
-- Create a new branch from origin `development`:
+- Clone the repository (first time only):
   ```shell
-  git checkout origin development
-  git pull origin development
+  git clone git@github.com:Proudly-Snoring/wormhole.systems.git
+  ```
+- Create a new branch from `main`:
+  ```shell
+  git checkout main
+  git pull
   git checkout -b feat/xxx # or fix/xxx
   ```
 - Make your changes and commit them.
   Do not forget to test your change and run the automated tests.
-- Push your branch to origin:
+- Push your branch:
   ```shell
-  git push origin feat/xxx # or fix/xxx
+  git push -u origin feat/xxx # or fix/xxx
   ```
-- Open a [Pull Request](https://github.com/WormholeSystems/WormholeSystems/compare/main...Proudly-Snoring:WormholeSystems:development) from origin `feat/xxx` to the **upstream** `main` branch.
-- Once the PR is approved and merged upstream, merge upstream `main` into origin `development`.
-
->⚠️ When merging a PR, make sure to **merge** the commits - do NOT **rebase** or **squash** them (else, commits from origin and upstream will not match).
-
-### For **specific** features/fixes
-
-For features/fixes that will land only on origin.
-- Create a new branch from origin `main`:
-  ```shell
-  git checkout origin main
-  git pull origin main
-  git checkout -b feat/xxx # or fix/xxx
-  ```
-- Make your changes and commit them.
-  Do not forget to test your change and run the automated tests.
-- Push your branch to origin:
-  ```shell
-  git push origin feat/xxx # or fix/xxx
-  ```
-- Open a [Pull Request](https://github.com/Proudly-Snoring/WormholeSystems/compare/Proudly-Snoring:WormholeSystems:main...development) from origin `feat/xxx` to the **origin** `main` branch.
+- Open a [Pull Request](https://github.com/Proudly-Snoring/wormhole.systems/compare) from `feat/xxx` to `main`.
 
 ## Tests
 
@@ -106,11 +59,11 @@ A failing test or lint error will block the PR.
 
 ## Release process
 
-- Make sure all related features are on origin `main` (merge origin `development` if needed).
-- Thoroughly test from the origin `main` branch (do not forget to test the containers too).
-- Create [a new release](https://github.com/Proudly-Snoring/WormholeSystems/releases/new) from origin `main`, giving it a tag following the [semantic versioning](https://semver.org/) convention (no leading `v`).
+- Make sure all related features are merged on `main`.
+- Thoroughly test from the `main` branch (do not forget to test the containers too).
+- Create [a new release](https://github.com/Proudly-Snoring/wormhole.systems/releases/new) from `main`, giving it a tag following the [semantic versioning](https://semver.org/) convention (no leading `v`).
 
-Publishing the release triggers [`.github/workflows/publish.yml`](.github/workflows/publish.yml), which builds the image from [`deploy/Dockerfile`](deploy/Dockerfile) and pushes it to `ghcr.io/proudly-snoring/wormholesystems`, tagged with the release version. Once the workflow run is green, the new image is live on GHCR.
+Publishing the release triggers [`.github/workflows/publish.yml`](.github/workflows/publish.yml), which builds the image from [`deploy/Dockerfile`](deploy/Dockerfile) and pushes it to `ghcr.io/proudly-snoring/wormhole.systems`, tagged with the release version. Once the workflow run is green, the new image is live on GHCR.
 
 Marking the release as a **prerelease** on GitHub is what keeps it out of the way of production: the workflow then publishes the version tag only, and leaves `latest` pointing at the previous stable release. A normal release moves `latest` too.
 

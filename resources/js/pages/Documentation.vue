@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import DocsSupport from '@/components/documentation/DocsSupport.vue';
 import DiscordIcon from '@/components/icons/DiscordIcon.vue';
 import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/AppLayout.vue';
@@ -63,7 +62,7 @@ async function copyMarkdown(): Promise<void> {
         />
 
         <div class="mx-auto max-w-[84rem] px-6 py-10">
-            <div class="grid gap-x-20 gap-y-12 lg:grid-cols-[240px_minmax(0,1fr)] xl:grid-cols-[256px_minmax(0,1fr)_280px]">
+            <div class="grid gap-x-20 gap-y-12 lg:grid-cols-[240px_minmax(0,1fr)] xl:grid-cols-[256px_minmax(0,1fr)]">
                 <!-- Sidebar (desktop) -->
                 <aside class="hidden lg:block">
                     <nav class="sticky top-20 max-h-[calc(100vh-6rem)] space-y-6 overflow-y-auto pr-2 pb-6">
@@ -187,17 +186,7 @@ async function copyMarkdown(): Promise<void> {
                             </div>
                         </div>
                     </div>
-
-                    <!-- Support (inline fallback below the xl right rail) -->
-                    <DocsSupport class="mt-6 xl:hidden" />
                 </div>
-
-                <!-- Right rail: support -->
-                <aside class="hidden xl:block">
-                    <div class="sticky top-20">
-                        <DocsSupport />
-                    </div>
-                </aside>
             </div>
         </div>
     </AppLayout>

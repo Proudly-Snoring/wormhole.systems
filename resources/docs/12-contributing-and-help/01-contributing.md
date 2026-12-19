@@ -1,6 +1,6 @@
 ---
 title: Contributing
-category: Contributing & self-hosting
+category: Contributing & help
 ---
 
 # Contributing
@@ -9,7 +9,7 @@ WormholeSystems is built in the open, and contributions of every size are welcom
 
 ## The main repo
 
-**[WormholeSystems/WormholeSystems](https://github.com/WormholeSystems/WormholeSystems)** — the main repository behind wormhole.systems, a Laravel (PHP) + Vue application.
+**[Proudly-Snoring/wormhole.systems](https://github.com/Proudly-Snoring/wormhole.systems)** — the repository behind this instance, a Laravel (PHP) + Vue application originating from [WormholeSystems/WormholeSystems](https://github.com/WormholeSystems/WormholeSystems).
 
 Start by reading the repo's README, then:
 
@@ -23,6 +23,6 @@ The documentation you're reading is the easiest place to start — every page is
 ## Why contribute
 
 - **It helps everyone.** WormholeSystems is a shared, community tool — a fix or feature you add benefits every group that uses it.
-- **It's yours too.** The same openness that lets you [self-host](/documentation/contributing-and-self-hosting/self-hosting) lets you shape where the project goes.
+- **It's yours too.** The code is open, so you can shape where the project goes.
 
-Want to talk through an idea first? [Join the Discord](/documentation/contributing-and-self-hosting/getting-help) — that's where development is discussed.
+Want to talk through an idea first? [Open an issue](https://github.com/Proudly-Snoring/wormhole.systems/issues) — that's where development is discussed.

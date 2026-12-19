@@ -18,8 +18,8 @@
 # on top — cf. its header comment.
 
 x-app: &app
-  # Template used by all the frontend and backend services using the `wormholesystems` image.
-  image: ghcr.io/proudly-snoring/wormholesystems:latest
+  # Template used by all the frontend and backend services using the `wormhole.systems` image.
+  image: ghcr.io/proudly-snoring/wormhole.systems:latest
   depends_on:
     mariadb:
       condition: service_healthy
@@ -28,7 +28,7 @@ x-app: &app
       condition: service_healthy
       required: false
   environment:
-    APP_USER_AGENT: "Proudly-Snoring/WormholeSystems | https://mapper.prsn.online | contact: ${CONTACT_EMAIL}"
+    APP_USER_AGENT: "Proudly-Snoring/wormhole.systems |https://mapper.prsn.online | contact: ${CONTACT_EMAIL}"
     BROADCAST_CONNECTION: reverb
     CACHE_STORE: redis
     DB_CONNECTION: mysql

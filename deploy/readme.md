@@ -259,7 +259,7 @@ podman build -f deploy/Dockerfile -t wormholesystems .
 
 ## Updating
 
-Every [GitHub release](https://github.com/Proudly-Snoring/WormholeSystems/releases) publishes a new image tag to GHCR (see [contributing.md](../contributing.md#release-process)).
+Every [GitHub release](https://github.com/Proudly-Snoring/wormhole.systems/releases) publishes a new image tag to GHCR (see [contributing.md](../contributing.md#release-process)).
 
 Updating requires changing the image version in the compose file:
 1. Bump the `image:` tag under `x-app` in `deploy/docker-compose.yml` to the release you want.
