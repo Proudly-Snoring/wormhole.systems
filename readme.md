@@ -1,23 +1,26 @@
 # WormholeSystems
 
-[![tests](https://github.com/Proudly-Snoring//WormholeSystems/actions/workflows/tests.yml/badge.svg)](https://github.com/Proudly-Snoring//WormholeSystems/actions/workflows/tests.yml)
-[![linter](https://github.com/Proudly-Snoring//WormholeSystems/actions/workflows/lint.yml/badge.svg)](https://github.com/Proudly-Snoring//WormholeSystems/actions/workflows/lint.yml)
-[![license](https://img.shields.io/github/license/Proudly-Snoring/WormholeSystems)](LICENSE)
+[![tests](https://github.com/Proudly-Snoring/wormhole.systems/actions/workflows/tests.yml/badge.svg)](https://github.com/Proudly-Snoring/wormhole.systems/actions/workflows/tests.yml)
+[![linter](https://github.com/Proudly-Snoring/wormhole.systems/actions/workflows/lint.yml/badge.svg)](https://github.com/Proudly-Snoring/wormhole.systems/actions/workflows/lint.yml)
+[![license](https://img.shields.io/github/license/Proudly-Snoring/wormhole.systems)](LICENSE)
 
-Wormhole mapping and tracking for EVE Online — live at [wormhole.systems](https://wormhole.systems).
-Real-time chain maps, signatures, character tracking and killmail intel, built with Laravel 12, Inertia.js, Vue 3 and Tailwind CSS.
+Wormhole mapping and tracking for EVE Online — live for KICK members at [mapper.prsn.online](https://mapper.prsn.online).
+Real-time chain maps, signatures, character tracking and killmail intel, built with Laravel 13, Inertia.js, Vue 3 and Tailwind CSS.
 
 ## Acknowledgement
 
-This repository is a fork of [WormholeSystems/WormholeSystems](https://github.com/WormholeSystems/WormholeSystems) made by [Nicolas Kion ](https://github.com/NicolasKion) and adapted for Proudly Snoring usage.
+This project originates from [WormholeSystems/WormholeSystems](https://github.com/WormholeSystems/WormholeSystems), created by [Nicolas Kion](https://github.com/NicolasKion).
+It was forked for Proudly Snoring usage from the Laravel version of that project (upstream `development` branch, last updated July 2026).
 
-We try to maintain compatibility with the base repo and merge our improvement there, but there are subtle differences here and there.
+Upstream has since been rewritten in Rust and its Laravel version is no longer maintained, so this repository is now maintained independently and no longer syncs with upstream.
+
+Thanks to Nicolas and the upstream contributors for the original work.
 
 ## Deployment
 
 [`deploy/`](deploy/) is Proudly Snoring's own deployment stack for **mapper.prsn.online** — a Dockerfile plus a compose file holding the application, an optional database, and an optional Caddy reverse proxy that terminates TLS. Drop either optional profile to use a database or a proxy you already run. See [`deploy/readme.md`](deploy/readme.md).
 
-Every [GitHub release](https://github.com/Proudly-Snoring/WormholeSystems/releases) publishes a versioned image built from it to `ghcr.io/proudly-snoring/wormholesystems`, tagged with the release version, plus `latest` (unless the release is marked as a prerelease). See [contributing.md](contributing.md#release-process) for how the release workflow itself works.
+Every [GitHub release](https://github.com/Proudly-Snoring/wormhole.systems/releases) publishes a versioned image built from it to `ghcr.io/proudly-snoring/wormhole.systems`, tagged with the release version, plus `latest` (unless the release is marked as a prerelease). See [contributing.md](contributing.md#release-process) for how the release workflow itself works.
 
 > [!IMPORTANT]
 > **That image is built for `mapper.prsn.online` and cannot serve another domain.** The websocket host, port, scheme and app key the browser uses are inlined into the JavaScript bundle by Vite at build time, so they are fixed once the image exists — no amount of `.env` changes moves them.
