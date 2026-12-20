@@ -53,9 +53,8 @@ function handleOpenChange(isOpen: boolean) {
                 <DialogTitle>System Mismatch Warning</DialogTitle>
                 <DialogDescription>
                     You are pasting signatures into
-                    <strong class="text-foreground">{{ targetSystemLabel }}</strong
-                    >, but your tracked character is currently in <strong class="text-foreground">{{ currentSolarsystemName }}</strong
-                    >.
+                    <strong class="text-foreground">{{ targetSystemLabel }}</strong>, but your tracked character is currently in
+                    <strong class="text-foreground">{{ currentSolarsystemName }}</strong>.
                 </DialogDescription>
             </DialogHeader>
 

@@ -24,7 +24,10 @@ export function stubElementMeasurements(width = 300, height = 300): void {
     vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(() => rect);
     vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(() => rect);
 
-    // tanstack/virtual measures the scroll element via offsetWidth/offsetHeight.
+    // tanstack/virtual measures the scroll element via clientWidth/clientHeight
+    // (offsetWidth/offsetHeight before virtual-core 3.22).
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(width);
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(height);
     vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(width);
     vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(height);
 }

@@ -250,8 +250,8 @@ const selectedShipSizeOption = computed(() => shipSizeOptions.find((option) => o
             <DialogHeader class="gap-1.5 border-b border-border/50 bg-muted/30 px-6 py-4 text-left">
                 <DialogTitle>Which signature did you jump?</DialogTitle>
                 <DialogDescription>
-                    You jumped from <strong>{{ originSystemLabel }}</strong> to <strong>{{ targetSolarsystemName }}</strong
-                    >. Select the wormhole connection you used.
+                    You jumped from <strong>{{ originSystemLabel }}</strong> to <strong>{{ targetSolarsystemName }}</strong>. Select the wormhole
+                    connection you used.
                 </DialogDescription>
             </DialogHeader>
             <form @submit.prevent="handleConfirm" class="contents">
